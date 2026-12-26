@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default async function LoginPage({
   searchParams,
 }: {
-  searchParams: Promise<{ callbackUrl?: string; registered?: string; error?: string }>;
+  searchParams: Promise<{ callbackUrl?: string; registered?: string; error?: string | string[] }>;
 }) {
   const session = await getServerSession();
   const params = await searchParams;
@@ -21,7 +21,11 @@ export default async function LoginPage({
     typeof params.callbackUrl === "string" && params.callbackUrl.startsWith("/")
       ? params.callbackUrl
       : "/";
-  const oauthError = typeof params.error === "string" ? params.error : undefined;
+  // BetterAuth appends its own `error` to errorCallbackURL (/login?error=google),
+  // which results in repeated ?error= params parsed by Next.js as string[].
+  const errorValues = Array.isArray(params.error) ? params.error : [params.error];
+  const oauthError =
+    errorValues.filter((value): value is string => typeof value === "string").at(-1) ?? undefined;
   const { google: googleEnabled } = await getSocialProviders();
 
   if (session) {

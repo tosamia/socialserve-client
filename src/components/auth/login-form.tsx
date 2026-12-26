@@ -36,7 +36,16 @@ export function LoginForm({ callbackUrl, googleEnabled, oauthError }: LoginFormP
   const [googleLoading, setGoogleLoading] = useState(false);
 
   useEffect(() => {
-    if (oauthError) {
+    if (!oauthError) return;
+    if (oauthError === "account_not_linked") {
+      toast.error(
+        "An account with this email already exists. Sign in with your password first to keep your account secure."
+      );
+    } else if (oauthError === "access_denied") {
+      toast.error("Google sign-in was cancelled. Please try again or use email and password.");
+    } else if (oauthError !== "google") {
+      toast.error(`Google sign-in failed (${oauthError}). Please try again or use email and password.`);
+    } else {
       toast.error("Google sign-in failed. Please try again or use email and password.");
     }
   }, [oauthError]);
