@@ -189,9 +189,10 @@ export default function HomePage() {
                 <div className="absolute -left-2 bottom-16 w-[42%] sm:left-0 sm:bottom-20 sm:w-[40%]">
                   <div className="float-y group relative overflow-hidden rounded-[1.6rem] border-[5px] border-[#F7F5EE] bg-muted shadow-[0_24px_50px_-20px_rgba(18,61,50,0.45)] dark:border-[#111A17]">
                     <div className="relative aspect-[4/5]">
+                      {/* Public Domain Mark 1.0: "20231104 volunteers plant trees" by BLMUtah (Flickr) */}
                       <Image
-                        src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=800&q=80"
-                        alt="Volunteers collecting litter during a community cleanup"
+                        src="/images/community-tree-planting.jpg"
+                        alt="Community volunteers planting trees together in a park"
                         fill
                         className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
                         sizes="(max-width: 1024px) 40vw, 18vw"

@@ -51,6 +51,9 @@ Import this repository into Vercel (Next.js is auto-detected) and set the enviro
 
 For Google OAuth, add `https://<your-vercel-domain>/api/auth/callback/google` as an authorized redirect URI in Google Cloud Console.
 
+## Image credits
+- Homepage hero overlapping photo (`public/images/community-tree-planting.jpg`): *"20231104 volunteers plant trees"* by BLMUtah, marked Public Domain Mark 1.0 (https://creativecommons.org/publicdomain/mark/1.0/).
+
 ## Notes
 - Private routes use real server-side BetterAuth session checks (and `proxy.ts` for Next.js 16 route protection).
 - This repo is the frontend; the Express API lives in the separate `socialserve-server` repository.
