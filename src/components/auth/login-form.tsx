@@ -73,18 +73,23 @@ export function LoginForm({ callbackUrl, googleEnabled, oauthError }: LoginFormP
 
   const handleGoogle = async () => {
     if (!googleEnabled) {
-      toast.error("Google sign-in is not configured on this local setup.");
+      toast.error("Google sign-in is not configured on the server.");
       return;
     }
     setGoogleLoading(true);
-    const { error } = await authClient.signIn.social({
-      provider: "google",
-      callbackURL: callbackUrl,
-      errorCallbackURL: "/login?error=google",
-    });
-    if (error) {
+    try {
+      const { error } = await authClient.signIn.social({
+        provider: "google",
+        callbackURL: callbackUrl,
+        errorCallbackURL: "/login?error=google",
+      });
+      if (error) {
+        toast.error(error.message || "Google sign-in could not be started. Please try again.");
+      }
+    } catch {
+      toast.error("Google sign-in could not be started. Please try again.");
+    } finally {
       setGoogleLoading(false);
-      toast.error(error.message || "Google sign-in could not be started. Please try again.");
     }
   };
 
@@ -106,14 +111,14 @@ export function LoginForm({ callbackUrl, googleEnabled, oauthError }: LoginFormP
         className="h-12 w-full justify-center gap-3"
         onClick={handleGoogle}
         disabled={busy || !googleEnabled}
-        title={!googleEnabled ? "Set GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET in socialserve-client/.env.local to enable Google sign-in." : undefined}
+        title={!googleEnabled ? "Google OAuth credentials are not configured on the authentication server." : undefined}
       >
         {googleLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <GoogleIcon />}
         Continue with Google
       </Button>
       {!googleEnabled ? (
         <p className="mt-3 text-xs leading-5 text-muted-foreground">
-          Google sign-in is not configured locally. Add Google OAuth credentials to enable it.
+          Google sign-in is not configured on the server yet.
         </p>
       ) : null}
 

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { Users } from "lucide-react";
 import { getServerSession } from "@/lib/auth-session";
+import { getSocialProviders } from "@/lib/auth-providers";
 import { LoginForm } from "@/components/auth/login-form";
 
 export const metadata: Metadata = {
@@ -21,7 +22,7 @@ export default async function LoginPage({
       ? params.callbackUrl
       : "/";
   const oauthError = typeof params.error === "string" ? params.error : undefined;
-  const googleEnabled = Boolean(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET);
+  const { google: googleEnabled } = await getSocialProviders();
 
   if (session) {
     redirect(callbackUrl);
