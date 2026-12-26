@@ -51,20 +51,24 @@ export function LoginForm({ callbackUrl, googleEnabled, oauthError }: LoginFormP
   });
 
   const onSubmit = async (values: LoginValues) => {
-    const { error } = await authClient.signIn.email({
-      email: values.email,
-      password: values.password,
-      callbackURL: callbackUrl,
-    });
+    try {
+      const { error } = await authClient.signIn.email({
+        email: values.email,
+        password: values.password,
+        callbackURL: callbackUrl,
+      });
 
-    if (error) {
-      toast.error(error.message || "Invalid email or password.");
-      return;
+      if (error) {
+        toast.error(error.message || "Invalid email or password.");
+        return;
+      }
+
+      toast.success("Welcome back to SocialServe.");
+      router.push(callbackUrl);
+      router.refresh();
+    } catch {
+      toast.error("Could not log in right now. Please try again.");
     }
-
-    toast.success("Welcome back to SocialServe.");
-    router.push(callbackUrl);
-    router.refresh();
   };
 
   const handleGoogle = async () => {

@@ -27,22 +27,26 @@ export function RegisterForm() {
   });
 
   const onSubmit = async (values: RegisterValues) => {
-    const { error } = await authClient.signUp.email({
-      name: values.name,
-      email: values.email,
-      password: values.password,
-      image: values.photoUrl || undefined,
-      callbackURL: "/",
-    });
+    try {
+      const { error } = await authClient.signUp.email({
+        name: values.name,
+        email: values.email,
+        password: values.password,
+        image: values.photoUrl || undefined,
+        callbackURL: "/",
+      });
 
-    if (error) {
-      toast.error(error.message || "Could not create your account. Please try again.");
-      return;
+      if (error) {
+        toast.error(error.message || "Could not create your account. Please try again.");
+        return;
+      }
+
+      toast.success("Account created successfully. Welcome to SocialServe!");
+      router.push("/");
+      router.refresh();
+    } catch {
+      toast.error("Could not create your account right now. Please try again.");
     }
-
-    toast.success("Account created successfully. Welcome to SocialServe!");
-    router.push("/");
-    router.refresh();
   };
 
   return (
