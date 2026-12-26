@@ -1,21 +1,64 @@
 import { headers } from "next/headers";
-import { auth } from "@/lib/auth";
+
+export type ServerSession = {
+  session: {
+    id: string;
+    userId: string;
+    expiresAt: string;
+    createdAt: string;
+    updatedAt: string;
+    token?: string;
+  };
+  user: {
+    id: string;
+    name: string;
+    email: string;
+    emailVerified: boolean;
+    image?: string | null;
+    createdAt?: string;
+    updatedAt?: string;
+  };
+} | null;
 
 /**
- * Real server-side session check (uses BetterAuth session, not a JWT).
- * Returns null when there is no session. Also returns null if auth is not
- * configured (e.g. missing MONGODB_URI during build) so pages can render;
- * actual auth operations will fail clearly when configuration is missing.
+ * Real server-side session check through the same-origin /api/auth/get-session
+ * endpoint (proxied to the Express service hosting BetterAuth). Returns null
+ * when there is no session or auth is not configured.
  */
-export async function getServerSession() {
-  if (!process.env.MONGODB_URI || !process.env.BETTER_AUTH_SECRET) {
-    return null;
-  }
+export async function getServerSession(): Promise<ServerSession> {
+  if (!process.env.AUTH_UPSTREAM_URL) return null;
 
   try {
-    return await auth.api.getSession({
-      headers: await headers(),
+    const requestHeaders = await headers();
+    const cookie = requestHeaders.get("cookie");
+    if (!cookie) return null;
+
+    const host =
+      requestHeaders.get("x-forwarded-host") ?? requestHeaders.get("host");
+    if (!host) return null;
+
+    const proto =
+      requestHeaders.get("x-forwarded-proto") ??
+      (host.startsWith("localhost") || host.startsWith("127.0.0.1")
+        ? "http"
+        : "https");
+
+    const response = await fetch(`${proto}://${host}/api/auth/get-session`, {
+      headers: {
+        cookie,
+        "user-agent": requestHeaders.get("user-agent") ?? "",
+      },
+      cache: "no-store",
     });
+
+    if (!response.ok) {
+      console.error("[auth-session] Session check failed:", response.status);
+      return null;
+    }
+
+    const data = (await response.json()) as ServerSession;
+    if (!data?.session || !data?.user) return null;
+    return data;
   } catch (error) {
     // Let Next.js handle its dynamic-rendering signal instead of logging a false error.
     if (
@@ -27,7 +70,6 @@ export async function getServerSession() {
       throw error;
     }
 
-    // If DB isn't reachable/misconfigured, treat as no session rather than crashing the whole page.
     console.error("[auth-session] Failed to read session:", error);
     return null;
   }
