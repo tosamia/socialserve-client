@@ -92,7 +92,11 @@ export function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-border/80 pt-6 text-sm text-muted-foreground sm:flex-row sm:items-center">
-          <p>&copy; {new Date().getFullYear()} SocialServe. All rights reserved.</p>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <p>&copy; {new Date().getFullYear()} SocialServe. All rights reserved.</p>
+            <Link href="/privacy" className="transition-colors hover:text-primary">Privacy Policy</Link>
+            <Link href="/terms" className="transition-colors hover:text-primary">Terms of Service</Link>
+          </div>
           <p className="flex items-center gap-1.5">
             Made with <Heart className="h-3.5 w-3.5 fill-primary text-primary" aria-hidden="true" /> for community impact
           </p>

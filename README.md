@@ -58,3 +58,4 @@ For Google OAuth, add `https://<your-vercel-domain>/api/auth/callback/google` as
 - Private routes use real server-side BetterAuth session checks through the same-origin `/api/auth/get-session` endpoint (and `proxy.ts` for Next.js 16 route protection).
 - This repo is the frontend; the Express API (which hosts BetterAuth and connects to MongoDB Atlas) lives in the separate `socialserve-server` repository.
 - The same-origin auth proxy keeps cookies (`SameSite=Lax`), the Google OAuth callback URL, and JWT issuer/audience identical to a direct Next.js deployment without requiring Vercel to connect to MongoDB Atlas.
+- Legal pages: Privacy Policy (`/privacy`) and Terms of Service (`/terms`), linked from the site footer.
