@@ -46,6 +46,11 @@ See `.env.example`. Never commit real secrets. Only `NEXT_PUBLIC_*` values are e
 | `NEXT_PUBLIC_APP_URL` | Browser-visible app URL for the auth client |
 | `NEXT_PUBLIC_API_URL` | Browser-visible Express API base URL |
 
+## Deployment (Vercel)
+Import this repository into Vercel (Next.js is auto-detected) and set the environment variables listed above, using the deployed URLs for `BETTER_AUTH_URL`, `NEXT_PUBLIC_APP_URL`, and `NEXT_PUBLIC_API_URL`. Add the deployed origin to the Express server's `CLIENT_URL` and set `BETTER_AUTH_URL` on the server to the same Vercel URL so JWT issuer, audience, and JWKS match.
+
+For Google OAuth, add `https://<your-vercel-domain>/api/auth/callback/google` as an authorized redirect URI in Google Cloud Console.
+
 ## Notes
 - Private routes use real server-side BetterAuth session checks (and `proxy.ts` for Next.js 16 route protection).
 - This repo is the frontend; the Express API lives in the separate `socialserve-server` repository.

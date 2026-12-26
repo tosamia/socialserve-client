@@ -17,6 +17,16 @@ export async function getServerSession() {
       headers: await headers(),
     });
   } catch (error) {
+    // Let Next.js handle its dynamic-rendering signal instead of logging a false error.
+    if (
+      error &&
+      typeof error === "object" &&
+      "digest" in error &&
+      (error as { digest?: unknown }).digest === "DYNAMIC_SERVER_USAGE"
+    ) {
+      throw error;
+    }
+
     // If DB isn't reachable/misconfigured, treat as no session rather than crashing the whole page.
     console.error("[auth-session] Failed to read session:", error);
     return null;
