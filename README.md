@@ -3,7 +3,7 @@
 Frontend for **SocialServe — Social Development Events Platform** (B14-A08).
 
 **Website:** SocialServe — Community Events for Real Impact  
-**Live URL:** Pending deployment (will be updated after Vercel deployment)
+**Live URL:** https://socialserve-client.vercel.app
 
 ## Key Features
 1. **Discover upcoming community events** with search, event-type filtering, and pagination, excluding past events.
