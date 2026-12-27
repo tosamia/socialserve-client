@@ -71,7 +71,7 @@ export function Footer() {
               </div>
               <div>
                 <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Say hello</p>
-                <p className="text-sm text-foreground">hello@socialserve.local</p>
+                <a href="mailto:samiasamian2003@gmail.com" className="text-sm text-foreground transition-colors hover:text-primary">samiasamian2003@gmail.com</a>
               </div>
             </div>
             <div className="mt-4 flex items-center gap-2">
